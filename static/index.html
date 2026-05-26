@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Uptime Monitor</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <div class="logo-text">Uptime Monitor</div>
+          <div class="logo-sub">WIB (UTC+7) · Auto refresh</div>
+        </div>
+      </div>
+      <div class="clock" id="clock">—</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Metrics -->
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-value" id="m-total" style="color:var(--text)">—</div>
+      <div class="metric-label">Total</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="m-up" style="color:var(--up)">—</div>
+      <div class="metric-label">Online</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="m-down" style="color:var(--down)">—</div>
+      <div class="metric-label">Down</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="m-avg" style="color:#9090cc;font-size:1.4rem">—</div>
+      <div class="metric-label">Avg Response</div>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-bar">
+    <span class="countdown-text">Last check: <b id="last-check">—</b></span>
+    <span class="countdown-text">Next in: <b id="next-check">—</b></span>
+    <div class="progress-wrap"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <button class="btn-check-now" id="btn-check">▶ Cek Sekarang</button>
+  </div>
+
+  <!-- Interval -->
+  <div class="interval-row">
+    <span class="interval-label">Interval cek:</span>
+    <input type="number" id="interval-input" value="10" min="1" max="60"/> menit
+    <button class="btn-save-interval" id="btn-save-interval">Simpan</button>
+  </div>
+
+  <!-- Add URL -->
+  <div class="add-url-form">
+    <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off"/>
+    <button class="btn-add" id="btn-add">+ Tambah URL</button>
+  </div>
+
+  <!-- Status list -->
+  <div class="section-title">Status Sites</div>
+  <div class="url-list" id="url-list">
+    <div class="url-empty">Belum ada URL. Tambahkan di atas.</div>
+  </div>
+
+  <!-- Log -->
+  <div class="log-header">
+    <div class="section-title" style="margin:0">Log <span id="log-count" style="color:var(--muted)"></span></div>
+    <button class="btn-download" id="btn-download">⬇ Download</button>
+  </div>
+  <div class="log-box" id="log-box">
+    <div class="log-empty">Belum ada log.</div>
+  </div>
+
+</main>
+
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

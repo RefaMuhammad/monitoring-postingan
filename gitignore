@@ -1,0 +1,17 @@
+# Data (jangan di-commit ke GitHub)
+data/
+playwright_error.log
+uptime_log.txt
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
